@@ -73,3 +73,10 @@ Convergencia tras arranque: 4–6 s. Offsets = estimación interna del esclavo, 
 - Pendiente: topología exacta (qué switch con cuál, IP de cada uno, dónde se conectan mini PC y nodo16p),
   priority1 de cada equipo, interfaz/PHC del mini PC. Actualizar la figura cuando se conozca.
 - La figura `figuras/montaje-lab.*` y lo anterior de estas notas corresponden al montaje de 2 switches.
+
+## Plan de medida con osciloscopio (PPS de los switches) (27/11/26)
+- Referencia: PPS del switch conectado directamente al GM (el mini PC probablemente no saca PPS).
+- Canal 1 = referencia (disparo), canales 2–4 = switches a k saltos; medir Δt entre flancos de subida con estadísticas.
+- Calibrar: coaxiales de igual longitud + intercambio de canales (o T sobre la misma señal) para medir el skew propio.
+- Usos: ruido vs nº de saltos; desplazamiento ≈ 48 ns al cambiar cable 30 cm→10 m (recorte path delay); deriva en holdover (parte B).
+- Pendiente: nivel/impedancia del PPS y cómo activarlo (manual RELY-TSN12), canales y ancho de banda del osciloscopio.
