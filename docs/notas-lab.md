@@ -61,3 +61,9 @@ Convergencia tras arranque: 4–6 s. Offsets = estimación interna del esclavo, 
   recorte a 0 del path delay) no es visible desde el nodo. Tampoco cambia el ruido (el cable añade retardo fijo).
 - No resuelve si el recorte a 0 afecta a la sincronización → necesita referencia externa:
   PPS de 90 y 91 (SMA) en osciloscopio con ambos cables (si hay recorte, el 91 se desplaza ≈ 48 ns más con 10 m).
+
+## Idea: medir PHC11 − PHC15 desde el nodo (27/11/26)
+- Los dos PHC del nodo están sincronizados al mismo GM por caminos de 1 y 2 saltos → su diferencia es una
+  medida externa a ptp4l (incluye el error del 91 y, por tanto, el posible efecto del recorte del path delay).
+- Lectura con ioctl `PTP_SYS_OFFSET_EXTENDED` (ternas sistema–PHC–sistema), secuencia A–B–A e interpolación
+  para cancelar el reloj del sistema. Programa a escribir por el estudiante (C o Python).
