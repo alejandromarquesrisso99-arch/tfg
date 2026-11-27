@@ -67,3 +67,9 @@ Convergencia tras arranque: 4–6 s. Offsets = estimación interna del esclavo, 
   medida externa a ptp4l (incluye el error del 91 y, por tanto, el posible efecto del recorte del path delay).
 - Lectura con ioctl `PTP_SYS_OFFSET_EXTENDED` (ternas sistema–PHC–sistema), secuencia A–B–A e interpolación
   para cancelar el reloj del sistema. Programa a escribir por el estudiante (C o Python).
+
+## Cambio de montaje (27/11/26)
+- La red pasa a tener 6 switches TSN y un mini PC con ptp4l como GM (priority1 mínima → gana siempre el BMCA).
+- Pendiente: topología exacta (qué switch con cuál, IP de cada uno, dónde se conectan mini PC y nodo16p),
+  priority1 de cada equipo, interfaz/PHC del mini PC. Actualizar la figura cuando se conozca.
+- La figura `figuras/montaje-lab.*` y lo anterior de estas notas corresponden al montaje de 2 switches.
