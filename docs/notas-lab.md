@@ -80,3 +80,10 @@ Convergencia tras arranque: 4–6 s. Offsets = estimación interna del esclavo, 
 - Calibrar: coaxiales de igual longitud + intercambio de canales (o T sobre la misma señal) para medir el skew propio.
 - Usos: ruido vs nº de saltos; desplazamiento ≈ 48 ns al cambiar cable 30 cm→10 m (recorte path delay); deriva en holdover (parte B).
 - Pendiente: nivel/impedancia del PPS y cómo activarlo (manual RELY-TSN12), canales y ancho de banda del osciloscopio.
+
+## Medida PPS en extremos y en muchos puntos (01/12/26)
+- Hay tarjetas de red de PC con salida PPS → se puede medir en el GM (mini PC) y en los nodos finales, no solo en switches.
+  Pendiente: modelo de las tarjetas (y si tienen entradas de timestamp externo, EXTTS).
+- Para muchos puntos: una DAQ típica (≤ MS/s, resolución µs) no basta; hace falta resolución de ns:
+  osciloscopio de 4/8 canales, contador de intervalos de tiempo o time-tagger/TDC multicanal,
+  o las entradas EXTTS de las propias tarjetas de red como marcadores de tiempo.
