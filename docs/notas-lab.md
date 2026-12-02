@@ -105,3 +105,10 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Instrumentación: Zyxel con PC, mini PC, los 6 bridges y nodo16p (gestión).
 - Pendiente: comprobar qué interfaces del nodo comparten PHC (enp3s0f2/f3, enp4s0f2/f3 están en la misma tarjeta).
 - Osciloscopio 4 canales: GM (si su NIC saca PPS) + br90/br91/br92 → 0, 1, 3, 5 bridges a la vez.
+
+## ptp4l vs gptp2d: "master offset" distinto en br68 (03/12/26)
+- No miden lo mismo: gptp2d (switch) estima el desfase del br68 respecto a su maestro aguas arriba (enlace br67→br68),
+  con su propio filtrado/criterio de signo; ptp4l (nodo) estima el del PHC de enp4s0f2 respecto al br68 (enlace br68→nodo).
+  Ninguno es el error real respecto al GM → referencia externa (PPS).
+- Posible causa adicional: si enp4s0f2 comparte PHC con enp4s0f3, dos ptp4l ajustan el mismo reloj → offsets anómalos.
+- Pendiente: valores observados en ambos (orden de magnitud, signo, estabilidad).
