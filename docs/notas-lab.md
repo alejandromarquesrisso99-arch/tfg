@@ -87,3 +87,21 @@ Convergencia tras arranque: 4–6 s. Offsets = estimación interna del esclavo, 
 - Para muchos puntos: una DAQ típica (≤ MS/s, resolución µs) no basta; hace falta resolución de ns:
   osciloscopio de 4/8 canales, contador de intervalos de tiempo o time-tagger/TDC multicanal,
   o las entradas EXTTS de las propias tarjetas de red como marcadores de tiempo.
+
+## Montaje de 6 bridges (02/12/26)
+Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
+- Cadena TSN: mini PC (GM, priority1 = 1) — br90 — br62 — br91 — br67 — br92 — br68.
+- Bridges entre GM y cada interfaz del nodo16p:
+
+| Bridge | Nº bridges desde GM | Interfaz nodo | PPS accesible |
+|---|---|---|---|
+| br90 | 1 | enp4s0f3 | sí (SMA) |
+| br62 | 2 | enp6s0f3 | interno |
+| br91 | 3 | enp3s0f3 | sí (SMA) |
+| br67 | 4 | enp3s0f2 | interno |
+| br92 | 5 | enp5s0f3 | sí (SMA) |
+| br68 | 6 | enp4s0f2 | interno |
+
+- Instrumentación: Zyxel con PC, mini PC, los 6 bridges y nodo16p (gestión).
+- Pendiente: comprobar qué interfaces del nodo comparten PHC (enp3s0f2/f3, enp4s0f2/f3 están en la misma tarjeta).
+- Osciloscopio 4 canales: GM (si su NIC saca PPS) + br90/br91/br92 → 0, 1, 3, 5 bridges a la vez.

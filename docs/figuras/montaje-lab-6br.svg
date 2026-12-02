@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Helvetica, Arial, sans-serif">
+<rect width="1000" height="600" fill="#fff"/>
+<rect x="140" y="200" width="845" height="330" rx="10" fill="#eef4fb" stroke="#1f5fa8"/>
+<text x="152" y="520" text-anchor="start" font-size="15" font-weight="bold" fill="#1f5fa8">Red TSN</text>
+<line x1="70" y1="80" x2="70" y2="120" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<polyline points="120,145 880,145" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="190" y1="145" x2="190" y2="235" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="320" y1="145" x2="320" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="432" y1="145" x2="432" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="544" y1="145" x2="544" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="656" y1="145" x2="656" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="768" y1="145" x2="768" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="880" y1="145" x2="880" y2="226" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<polyline points="70,170 70,470 260,470" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="230" y1="260" x2="286" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="354" y1="260" x2="398" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="466" y1="260" x2="510" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="578" y1="260" x2="622" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="690" y1="260" x2="734" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="802" y1="260" x2="846" y2="260" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="320" y1="294" x2="320" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="432" y1="294" x2="432" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="544" y1="294" x2="544" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="656" y1="294" x2="656" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="768" y1="294" x2="768" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<line x1="880" y1="294" x2="880" y2="414" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<rect x="260" y="420" width="700" height="95" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<rect x="20" y="30" width="100" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="70" y="52" text-anchor="middle" font-size="14" font-weight="bold">PC</text><text x="70" y="69" text-anchor="middle" font-size="11" fill="#555">instrumentación</text>
+<rect x="20" y="120" width="100" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="70" y="142" text-anchor="middle" font-size="14" font-weight="bold">Zyxel</text><text x="70" y="159" text-anchor="middle" font-size="11" fill="#555">gestión</text>
+<rect x="150" y="235" width="80" height="50" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="190" y="257" text-anchor="middle" font-size="14" font-weight="bold">mini PC</text><text x="190" y="274" text-anchor="middle" font-size="11" fill="#555">priority1 = 1</text>
+<rect x="163" y="292" width="54" height="20" rx="10" fill="#1f5fa8"/><text x="190" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">GM</text>
+<circle cx="320" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="320" y="265" text-anchor="middle" font-size="14" font-weight="bold">br90</text>
+<circle cx="350" cy="230" r="10" fill="#1f5fa8"/><text x="350" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">1</text>
+<rect x="264" y="300" width="36" height="18" rx="4" fill="#d9822b"/><text x="282" y="313" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">PPS</text>
+<rect x="312" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="320" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp4s0f3</text>
+<circle cx="432" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="432" y="265" text-anchor="middle" font-size="14" font-weight="bold">br62</text>
+<circle cx="462" cy="230" r="10" fill="#1f5fa8"/><text x="462" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">2</text>
+<rect x="424" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="432" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp6s0f3</text>
+<circle cx="544" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="544" y="265" text-anchor="middle" font-size="14" font-weight="bold">br91</text>
+<circle cx="574" cy="230" r="10" fill="#1f5fa8"/><text x="574" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">3</text>
+<rect x="488" y="300" width="36" height="18" rx="4" fill="#d9822b"/><text x="506" y="313" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">PPS</text>
+<rect x="536" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="544" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp3s0f3</text>
+<circle cx="656" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="656" y="265" text-anchor="middle" font-size="14" font-weight="bold">br67</text>
+<circle cx="686" cy="230" r="10" fill="#1f5fa8"/><text x="686" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">4</text>
+<rect x="648" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="656" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp3s0f2</text>
+<circle cx="768" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="768" y="265" text-anchor="middle" font-size="14" font-weight="bold">br92</text>
+<circle cx="798" cy="230" r="10" fill="#1f5fa8"/><text x="798" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">5</text>
+<rect x="712" y="300" width="36" height="18" rx="4" fill="#d9822b"/><text x="730" y="313" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">PPS</text>
+<rect x="760" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="768" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp5s0f3</text>
+<circle cx="880" cy="260" r="34" fill="#fff" stroke="#1f5fa8" stroke-width="2"/><text x="880" y="265" text-anchor="middle" font-size="14" font-weight="bold">br68</text>
+<circle cx="910" cy="230" r="10" fill="#1f5fa8"/><text x="910" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">6</text>
+<rect x="872" y="414" width="16" height="10" fill="#1f5fa8"/>
+<text x="880" y="442" text-anchor="middle" font-size="11" fill="#1f5fa8" font-family="Courier New, monospace">enp4s0f2</text>
+<text x="610" y="480" text-anchor="middle" font-size="15" font-weight="bold">nodo16p</text>
+<text x="610" y="500" text-anchor="middle" font-size="11" fill="#555">un ptp4l por interfaz (priority1 = 255)</text>
+<text x="266" y="465" font-size="10" fill="#6b6b6b">gestión</text>
+<line x1="30" y1="565" x2="70" y2="565" stroke="#1f5fa8" stroke-width="3.5" fill="none"/><text x="78" y="569" font-size="12" fill="#333">Enlace TSN (gPTP)</text>
+<line x1="215" y1="565" x2="255" y2="565" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-dasharray="7 5"/><text x="263" y="569" font-size="12" fill="#333">Instrumentación (SSH, gestión, capturas)</text>
+<rect x="510" y="556" width="36" height="18" rx="4" fill="#d9822b"/><text x="528" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">PPS</text><text x="554" y="569" font-size="12" fill="#333">PPS accesible (SMA)</text>
+<circle cx="715" cy="565" r="10" fill="#1f5fa8"/><text x="715" y="569" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">n</text><text x="732" y="569" font-size="12" fill="#333">Bridges entre el GM y ese punto</text>
+</svg>
