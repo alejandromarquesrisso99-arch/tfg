@@ -95,15 +95,16 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 
 | Bridge | Nº bridges desde GM | Interfaz nodo | PPS accesible |
 |---|---|---|---|
-| br90 | 1 | enp4s0f3 | sí (SMA) |
-| br62 | 2 | enp6s0f3 | interno |
-| br91 | 3 | enp3s0f3 | sí (SMA) |
-| br67 | 4 | enp3s0f2 | interno |
-| br92 | 5 | enp5s0f3 | sí (SMA) |
+| br90 | 1 | enp3s0f3 | sí (SMA) |
+| br62 | 2 | enp4s0f3 | interno |
+| br91 | 3 | enp5s0f3 | sí (SMA) |
+| br67 | 4 | enp6s0f3 | interno |
+| br92 | 5 | enp3s0f2 | sí (SMA) |
 | br68 | 6 | enp4s0f2 | interno |
 
 - Instrumentación: Zyxel con PC, mini PC, los 6 bridges y nodo16p (gestión).
-- Pendiente: comprobar qué interfaces del nodo comparten PHC (enp3s0f2/f3, enp4s0f2/f3 están en la misma tarjeta).
+- Pendiente: comprobar qué interfaces del nodo comparten PHC. Misma tarjeta: enp3s0f3 (br90) / enp3s0f2 (br92) y enp4s0f3 (br62) / enp4s0f2 (br68).
+- 04/12/26: reasignadas las interfaces del nodo (tabla actualizada).
 - Osciloscopio 4 canales: GM (si su NIC saca PPS) + br90/br91/br92 → 0, 1, 3, 5 bridges a la vez.
 
 ## ptp4l vs gptp2d: "master offset" distinto en br68 (03/12/26)
