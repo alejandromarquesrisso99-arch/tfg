@@ -103,7 +103,8 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 | br68 | 6 | enp4s0f2 | interno |
 
 - Instrumentación: Zyxel con PC, mini PC, los 6 bridges y nodo16p (gestión).
-- Pendiente: comprobar qué interfaces del nodo comparten PHC. Misma tarjeta: enp3s0f3 (br90) / enp3s0f2 (br92) y enp4s0f3 (br62) / enp4s0f2 (br68).
+- PHC por interfaz (ethtool -T, 04/12/26): enp3s0f3 → ptp11, enp3s0f2 → ptp10, enp4s0f3 → ptp15, enp4s0f2 → ptp14,
+  enp5s0f3 → ptp3, enp6s0f3 → ptp7. Todos distintos: cada puerto tiene su propio PHC (sin conflicto entre ptp4l).
 - 04/12/26: reasignadas las interfaces del nodo (tabla actualizada).
 - Osciloscopio 4 canales: GM (si su NIC saca PPS) + br90/br91/br92 → 0, 1, 3, 5 bridges a la vez.
 
