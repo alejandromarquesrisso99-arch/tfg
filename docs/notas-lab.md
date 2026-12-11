@@ -122,4 +122,4 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Con 2 canales: CH1 = PPS de referencia (br90), CH2 = PPS del bridge a medir (br91/br92), uno cada vez.
 - Material: 2 cables coaxiales SMA macho – BNC macho 50 Ω de igual longitud (o adaptadores SMA–BNC
   + cables BNC–BNC), una T BNC para calibrar y, si el PPS admite 50 Ω, terminadores pasantes BNC de 50 Ω.
-- PPS de los switches: conector SMA confirmado (11/12/26). Pendiente: género (hembra/macho) y que no sea RP-SMA.
+- PPS de los switches: **SMA hembra** (rosca exterior, agujero central) → cables SMA macho – BNC macho 50 Ω.
