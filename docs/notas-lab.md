@@ -123,3 +123,17 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Material: 2 cables coaxiales SMA macho – BNC macho 50 Ω de igual longitud (o adaptadores SMA–BNC
   + cables BNC–BNC), una T BNC para calibrar y, si el PPS admite 50 Ω, terminadores pasantes BNC de 50 Ω.
 - PPS de los switches: **SMA hembra** (rosca exterior, agujero central) → cables SMA macho – BNC macho 50 Ω.
+
+## Primera captura con captura6.sh (prueba1, 60 s, descarte 10 s) (11/12/26)
+| bridge | saltos | interfaz | n | media | σ | máx\|offset\| |
+|---|---|---|---|---|---|---|
+| br90 | 1 | enp3s0f3 | 528 | −0,16 | 9,92 | 34 |
+| br62 | 2 | enp4s0f3 | 528 | −2,61 | 7,01 | 22 |
+| br91 | 3 | enp5s0f3 | 529 | −0,06 | 7,77 | 25 |
+| br67 | 4 | enp6s0f3 | 528 | −0,34 | 12,21 | 40 |
+| br92 | 5 | enp3s0f2 | 528 | −0,23 | 11,97 | 42 |
+| br68 | 6 | enp4s0f2 | 529 | −2,70 | 14,82 | 51 |
+(ns). Script validado con hardware real.
+- Tendencia creciente (≈7–10 → ≈15 ns) pero no monótona: br90 (1 salto) más ruidoso que br62/br91.
+- Las dos interfaces de la tarjeta enp4 (br62, br68) tienen media ≈ −2,7 ns; el resto ≈ 0 → posible efecto de tarjeta.
+- Pendiente: capturas de 15 min repetidas; intercambio de cables entre tarjetas para separar efecto tarjeta / efecto salto.
