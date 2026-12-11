@@ -137,3 +137,19 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Tendencia creciente (≈7–10 → ≈15 ns) pero no monótona: br90 (1 salto) más ruidoso que br62/br91.
 - Las dos interfaces de la tarjeta enp4 (br62, br68) tienen media ≈ −2,7 ns; el resto ≈ 0 → posible efecto de tarjeta.
 - Pendiente: capturas de 15 min repetidas; intercambio de cables entre tarjetas para separar efecto tarjeta / efecto salto.
+
+## Captura de 15 min (p1_6br) (11/12/26)
+| bridge | saltos | interfaz | n | media | σ | máx\|offset\| |
+|---|---|---|---|---|---|---|
+| br90 | 1 | enp3s0f3 | 7085 | 0,43 | 10,10 | 34 |
+| br62 | 2 | enp4s0f3 | 7085 | 0,36 | 6,88 | 24 |
+| br91 | 3 | enp5s0f3 | 7085 | 0,49 | 8,26 | 28 |
+| br67 | 4 | enp6s0f3 | 7085 | 0,48 | 12,54 | 46 |
+| br92 | 5 | enp3s0f2 | 7085 | 0,43 | 12,52 | 50 |
+| br68 | 6 | enp4s0f2 | 7085 | 0,37 | 15,00 | 58 |
+- Medias ≈ +0,4 ns en todas: el −2,7 ns de enp4 en la prueba de 60 s no se repite (ventana corta).
+- Patrón de σ igual que en 60 s → reproducible. br90 sigue por encima de br62/br91.
+- Ajustes (sin br90, n = 2–6): lineal σ ≈ 2,8 + 2,05·n (r = 0,96, res. rms 0,8 ns);
+  √n: σ ≈ 5,7·√n (res. rms 1,1 ns). Con 5 puntos no se distinguen con claridad.
+- El exceso de br90 es local (no se propaga a br62 y siguientes): enlace br90→nodo, puerto de br90 o enp3s0f3.
+  → Experimento de intercambio de cables br90 ↔ br62.
