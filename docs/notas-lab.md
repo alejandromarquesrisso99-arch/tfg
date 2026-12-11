@@ -196,3 +196,7 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   - Siguiente prueba: en br62, pasar el cable del nodo de PORT_0 a otro puerto libre (p. ej. PORT_3) y ver si el delay cambia. Así se sabe si depende del puerto o de todo el switch.
   - Apuntar modelo, revisión HW y firmware de los 6X y los 9X.
   - El delay no reparte la diferencia (≈1150 ns en Tx+Rx) entre Tx y Rx; para eso hace falta el PPS.
+- **Prueba de puerto (2026-12-11):** con el nodo en br62 **PORT_3**, path delay ≈ **+202 ns** (≈ el +207 de los 9X). En PORT_0 daba −370 ns.
+  → **El problema depende del puerto, no de la serie 6X.** PORT_0 (y quizá otros) tiene un retardo real distinto al que suponen las latencias de fábrica (≈1150 ns menos en Tx+Rx).
+  - Pendiente: puertos del nodo en br67 y br68 (¿PORT_0?), probar PORT_1 de br62 aislado, y revisar los enlaces entre bridges que usan PORT_0/1 (br62 P1 → br90).
+  - Pregunta para SOC-E: ¿PORT_0/1 tienen un PHY o una ruta interna distinta (p. ej., SFP/combo o switch externo)?
