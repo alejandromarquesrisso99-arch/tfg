@@ -204,3 +204,8 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   → **La hipótesis del puerto queda descartada.** El −370 aparece o desaparece según el estado del enlace o del switch, no según el puerto físico.
   - Hipótesis nueva (sin verificar): gptp2d aplica en algunos puertos las latencias de **100 Mbps** aunque el enlace vaya a 1 Gbps (p. ej., guardó la velocidad durante la autonegociación). Encaja con la cifra: 588 ns predichos frente a 577 ns observados.
   - Prueba en curso: reboot de todos los switches + captura de 1 min → ver qué bridges salen en −370.
+- **Revisión (2026-12-11):** tras volver a la configuración base (sin el swap br90↔br62) y reiniciar: **6X → −370 ns, 9X → +205 ns**, igual que antes.
+  - Las pruebas de puerto de br62 **no son válidas**: se hicieron con el swap todavía puesto y con `-i enp4s0f3`, que en ese momento iba a **br90**. El +202 era el delay de br90.
+  - La prueba válida es la de br67 (PORT_0 → PORT_3: sigue en −370). → No es el puerto.
+  - Conclusión: el −370 depende de la **serie del switch (6X)**, es reproducible tras reboot y no depende del puerto, de la NIC del nodo ni de la velocidad del enlace.
+  - Prueba propuesta (reversible): en un 6X de final de cadena, poner temporalmente las latencias de **100M** = 323/1690 en el puerto del nodo. Si el delay pasa a ≈ +205 → gptp2d del 6X usa los campos de 100M a 1 Gbps (bug de firmware). Restaurar 629/2560 después.
