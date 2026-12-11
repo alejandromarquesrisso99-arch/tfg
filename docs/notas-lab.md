@@ -114,3 +114,11 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   Ninguno es el error real respecto al GM → referencia externa (PPS).
 - Posible causa adicional: si enp4s0f2 comparte PHC con enp4s0f3, dos ptp4l ajustan el mismo reloj → offsets anómalos.
 - Pendiente: valores observados en ambos (orden de magnitud, signo, estabilidad).
+
+## Osciloscopio disponible (laboratorio de abajo, 11/12/26)
+- PROMAX OD-610: 100 MHz, **2 canales** (CH1, CH2) + EXT TRIG, entradas **BNC**.
+- Pendiente de comprobar en su ficha: frecuencia de muestreo, impedancia de entrada (¿solo 1 MΩ?),
+  medida automática de retardo entre canales con estadísticas, y puerto USB/LAN para exportar datos.
+- Con 2 canales: CH1 = PPS de referencia (br90), CH2 = PPS del bridge a medir (br91/br92), uno cada vez.
+- Material: 2 cables coaxiales SMA macho – BNC macho 50 Ω de igual longitud (o adaptadores SMA–BNC
+  + cables BNC–BNC), una T BNC para calibrar y, si el PPS admite 50 Ω, terminadores pasantes BNC de 50 Ω.
