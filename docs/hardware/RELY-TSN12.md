@@ -9,7 +9,7 @@ Fuente: `RELY-TSN12_datasheet.pdf` (hoja comercial de SOC-E, ref. TSN32.05).
 - Gestión: web HTTPS, CLI por SSH, NETCONF/YANG, Syslog, estadísticas por puerto, port mirroring de entrada/salida.
 
 ## Manual de usuario (UG3532-RELY-TSN-12, doc. 23.1)
-El PDF está en la rama `claude/serene-keller-dwvgms` (`docs/UG3532-RELY-TSN-12-v23.1.pdf`).
+PDF: `docs/hardware/UG3532-RELY-TSN-12-v23.1.pdf`.
 Páginas = numeración del documento.
 
 ### PPS
