@@ -191,3 +191,8 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   3. diferencia de hardware/firmware entre series (los valores "óptimos" de fábrica no valdrían igual para ambas) → pregunta para SOC-E.
 - El +207 ns de los 9X tampoco es el valor físico (cable corto ≈ pocos ns): ptp4l en el nodo no compensa la latencia de su NIC (ingressLatency/egressLatency = 0). Lo que importa es la diferencia entre series.
 - El delay medido es la media ida/vuelta: no dice nada de la asimetría, que es lo que desplaza la hora. Solo el PPS puede medirlo.
+- **Resultado (2026-12-11):** todos los enlaces del nodo van a 1000 Mb/s, y en el swap p3 el −370 ns **se queda con br62**, no con la interfaz.
+  → Se descartan la velocidad del enlace y la NIC del nodo. **La causa está en el switch 6X** (hardware, firmware o tipo de puerto).
+  - Siguiente prueba: en br62, pasar el cable del nodo de PORT_0 a otro puerto libre (p. ej. PORT_3) y ver si el delay cambia. Así se sabe si depende del puerto o de todo el switch.
+  - Apuntar modelo, revisión HW y firmware de los 6X y los 9X.
+  - El delay no reparte la diferencia (≈1150 ns en Tx+Rx) entre Tx y Rx; para eso hace falta el PPS.
