@@ -166,3 +166,12 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - El exceso de ruido **sigue a br90** (≈10 ns) y no a la interfaz del nodo → descartada la tarjeta del nodo.
 - Resto de σ prácticamente iguales a p1 (diferencias ≤ 0,2 ns) → medida muy reproducible.
 - Causas que quedan: puerto de br90 hacia el nodo (velocidad negociada, configuración), o el cable br90–nodo.
+
+## Path delay bridge→nodo según serie de switch (11/12/26)
+- En ptp4l del nodo: bridges 9X (br90/91/92) ≈ +207 ns; bridges 6X (br62/67/68) ≈ −370 ns (negativo).
+- Diferencia ≈ 577 ns. Hipótesis: los 6X compensan ≈ 1,15 µs más de latencia que los 9X.
+  Coincide con aplicar las latencias de 100 Mbps (629 + 2560 = 3189) en lugar de las de 1 Gbps (323 + 1690 = 2013):
+  diferencia 1176 ns → 588 ns en el delay (observado 577). **Sin verificar.**
+- Si la diferencia es Tx/Rx asimétrica, introduce un error constante (cientos de ns) invisible para ptp4l,
+  que se acumularía en la cadena (enlaces 90→62, 62→91, 91→67, ...). Comprobar con PPS br90 vs br91.
+- Pendiente: latencias configuradas, velocidad de enlace, modelo y firmware de los 6X frente a los 9X.
