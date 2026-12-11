@@ -175,3 +175,19 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Si la diferencia es Tx/Rx asimétrica, introduce un error constante (cientos de ns) invisible para ptp4l,
   que se acumularía en la cadena (enlaces 90→62, 62→91, 91→67, ...). Comprobar con PPS br90 vs br91.
 - Pendiente: latencias configuradas, velocidad de enlace, modelo y firmware de los 6X frente a los 9X.
+
+### 2026-12-11 — Latencias configuradas en br90 (9X) y br62 (6X)
+
+| Bridge | Puerto → destino | Tx/Rx 10M | Tx/Rx 100M | Tx/Rx 1G |
+|---|---|---|---|---|
+| br90 | P2 → nodo, P4 → br62, P6 → miniPC (GM) | 0/0 | 629/2560 | 323/1690 |
+| br62 | P0 → nodo, P1 → br90, P2 → br91 | 0/0 | 629/2560 | 323/1690 |
+
+- Los dos tienen los valores de fábrica, idénticos en todos los puertos.
+- **Hipótesis "los 6X tienen puestas las latencias de 100 Mbps" → descartada** a nivel de configuración.
+- Lo que queda por explicar (−370 ns en 6X frente a +207 ns en 9X):
+  1. que el enlace de los 6X se negocie a 100 Mbps (el switch aplicaría entonces 629/2560) → comprobar con `ethtool`;
+  2. que el delay siga a la interfaz/NIC del nodo y no al switch → mirar la columna delay de la prueba p3 (swap br90↔br62);
+  3. diferencia de hardware/firmware entre series (los valores "óptimos" de fábrica no valdrían igual para ambas) → pregunta para SOC-E.
+- El +207 ns de los 9X tampoco es el valor físico (cable corto ≈ pocos ns): ptp4l en el nodo no compensa la latencia de su NIC (ingressLatency/egressLatency = 0). Lo que importa es la diferencia entre series.
+- El delay medido es la media ida/vuelta: no dice nada de la asimetría, que es lo que desplaza la hora. Solo el PPS puede medirlo.
