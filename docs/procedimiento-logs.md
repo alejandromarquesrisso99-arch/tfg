@@ -1,5 +1,7 @@
 # Procedimiento: captura de logs de ptp4l (eth3 y eth4)
 
+> Montaje de 6 bridges: usar `scripts/captura6.sh` (ver cabecera del script).
+
 Requisitos previos (una sola vez):
 - En `[global]` de `gPTP3.cfg` y `gPTP4.cfg`: `summary_interval -3` (una línea por Sync).
 - Rx latency de los switches en su valor de referencia (1690) y GM = switch 90.
