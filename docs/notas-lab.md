@@ -200,3 +200,7 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   → **El problema depende del puerto, no de la serie 6X.** PORT_0 (y quizá otros) tiene un retardo real distinto al que suponen las latencias de fábrica (≈1150 ns menos en Tx+Rx).
   - Pendiente: puertos del nodo en br67 y br68 (¿PORT_0?), probar PORT_1 de br62 aislado, y revisar los enlaces entre bridges que usan PORT_0/1 (br62 P1 → br90).
   - Pregunta para SOC-E: ¿PORT_0/1 tienen un PHY o una ruta interna distinta (p. ej., SFP/combo o switch externo)?
+- **Corrección (2026-12-11):** al volver a conectar br62 en PORT_0 → también +202 ns. En br67, pasar de PORT_0 a PORT_3 → sigue en −370 ns.
+  → **La hipótesis del puerto queda descartada.** El −370 aparece o desaparece según el estado del enlace o del switch, no según el puerto físico.
+  - Hipótesis nueva (sin verificar): gptp2d aplica en algunos puertos las latencias de **100 Mbps** aunque el enlace vaya a 1 Gbps (p. ej., guardó la velocidad durante la autonegociación). Encaja con la cifra: 588 ns predichos frente a 577 ns observados.
+  - Prueba en curso: reboot de todos los switches + captura de 1 min → ver qué bridges salen en −370.
