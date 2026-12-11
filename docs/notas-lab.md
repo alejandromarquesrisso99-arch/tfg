@@ -153,3 +153,16 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   √n: σ ≈ 5,7·√n (res. rms 1,1 ns). Con 5 puntos no se distinguen con claridad.
 - El exceso de br90 es local (no se propaga a br62 y siguientes): enlace br90→nodo, puerto de br90 o enp3s0f3.
   → Experimento de intercambio de cables br90 ↔ br62.
+
+## Intercambio br90 ↔ br62 en el nodo (p3_swap, 15 min) (11/12/26)
+| bridge | saltos | interfaz | n | media | σ | máx\|offset\| |
+|---|---|---|---|---|---|---|
+| br90 | 1 | **enp4s0f3** | 7093 | 0,18 | 9,98 | 32 |
+| br62 | 2 | **enp3s0f3** | 7093 | 0,21 | 7,01 | 25 |
+| br91 | 3 | enp5s0f3 | 7085 | 0,19 | 8,33 | 29 |
+| br67 | 4 | enp6s0f3 | 7093 | 0,20 | 12,36 | 43 |
+| br92 | 5 | enp3s0f2 | 7085 | 0,22 | 12,35 | 44 |
+| br68 | 6 | enp4s0f2 | 7085 | 0,18 | 15,01 | 60 |
+- El exceso de ruido **sigue a br90** (≈10 ns) y no a la interfaz del nodo → descartada la tarjeta del nodo.
+- Resto de σ prácticamente iguales a p1 (diferencias ≤ 0,2 ns) → medida muy reproducible.
+- Causas que quedan: puerto de br90 hacia el nodo (velocidad negociada, configuración), o el cable br90–nodo.
