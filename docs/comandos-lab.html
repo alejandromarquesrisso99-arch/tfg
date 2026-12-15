@@ -42,7 +42,7 @@ html{scroll-padding-top:16px}
 <h1>Comandos del laboratorio gPTP</h1>
 <p>Cadena de 6 bridges TSN con el mini PC como GM y nodo16p con un ptp4l por interfaz. Cada prueba lleva para qué sirve y los comandos en orden. Sustituye <code>NOMBRE</code> por el identificador de la prueba (p. ej. <code>p4_cables</code>).</p>
 <nav class="scroll">
-<a href="#mapa">Mapa</a><a href="#seis">6 interfaces a la vez</a><a href="#una">Una interfaz</a><a href="#csv">Log → CSV</a><a href="#pc">Copiar y abrir</a><a href="#check">Comprobaciones</a><a href="#tramas">Captura de tramas</a><a href="#lat">Latencias del switch</a>
+<a href="#mapa">Mapa</a><a href="#seis">6 interfaces a la vez</a><a href="#una">Una interfaz</a><a href="#csv">Log → CSV</a><a href="#pc">Copiar y abrir</a><a href="#check">Comprobaciones</a><a href="#tramas">Captura de tramas</a><a href="#v100">Enlace a 100 Mbps</a><a href="#lat">Latencias del switch</a>
 </nav>
 </div></header>
 
@@ -61,7 +61,7 @@ html{scroll-padding-top:16px}
 <tr><td>br92</td><td>5</td><td>enp3s0f2</td><td>/dev/ptp10</td><td>≈ +205 ns</td></tr>
 <tr><td>br68</td><td>6</td><td>enp4s0f2</td><td>/dev/ptp14</td><td>≈ −370 ns</td></tr>
 </tbody></table></div>
-<p class="note">El −370 ns de los 6X está en estudio: no depende del puerto, de la NIC del nodo ni de la velocidad del enlace.</p>
+<p class="note">El −370 ns de los 6X no depende del puerto ni de la NIC del nodo, y la diferencia con los 9X cambia con la velocidad del enlace (ver <a href="#v100">Enlace a 100 Mbps</a>). Pendiente de consulta a SOC-E y de medida con PPS.</p>
 </section>
 
 <section id="seis">
@@ -148,18 +148,40 @@ html{scroll-padding-top:16px}
 <p>Si sudo pide contraseña dentro del ssh, ejecuta antes <code>sudo -v</code> en el nodo o usa <code>ssh -t</code>.</p>
 </section>
 
+<section id="v100">
+<h2>Enlace nodo–bridge a 100 Mbps</h2>
+<p class="when">Para ver cómo cambia el path delay con la velocidad. Solo se toca el enlace del nodo; los enlaces entre switches siguen a 1 Gbps. Se baja sin desactivar la autonegociación (anunciando solo 100 Mbps full duplex) para evitar un desajuste de dúplex. Ejemplo con br68 (<code>enp4s0f2</code>) y br92 (<code>enp3s0f2</code>).</p>
+<h3>1. Bajar a 100 Mbps</h3>
+<div class="cb"><pre>sudo ethtool -s enp4s0f2 advertise 0x008</pre></div>
+<div class="cb"><pre>sudo ethtool -s enp3s0f2 advertise 0x008</pre></div>
+<h3>2. Comprobar la velocidad</h3>
+<p>Debe decir <code>100Mb/s</code>. Si sigue en 1000, la prueba no vale.</p>
+<div class="cb"><pre>ethtool enp4s0f2 | grep -i speed; ethtool enp3s0f2 | grep -i speed</pre></div>
+<h3>3. Medir el delay</h3>
+<p>Lanza ptp4l en cada interfaz (mejor en tmux, un panel por bridge). Si el delay supera <code>neighborPropDelayThresh</code> (800 ns), el puerto deja de ser válido y el nodo se declara GM. Para ver el valor igualmente, sube el umbral solo en esta prueba, o léelo en la web del switch (estado gPTP del puerto).</p>
+<div class="cb"><pre>sudo ptp4l -f gPTP_br92.cfg -i enp3s0f2 -m --neighborPropDelayThresh=100000</pre></div>
+<h3>4. Volver a 1 Gbps</h3>
+<div class="cb"><pre>sudo ethtool -s enp4s0f2 advertise 0x02f</pre></div>
+<div class="cb"><pre>sudo ethtool -s enp3s0f2 advertise 0x02f</pre></div>
+<p>Comprueba con <code>ethtool</code> que vuelven a <code>1000Mb/s</code> antes de cualquier captura.</p>
+<h3>Resultado (15/12/26)</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Serie</th><th>1 Gbps</th><th>100 Mbps</th><th>Cambio</th></tr></thead>
+<tbody>
+<tr><td>9X (br92)</td><td>+207 / +210 ns</td><td>+1251 ns (web)</td><td>+1044 ns</td></tr>
+<tr><td>6X (br68)</td><td>−370 / −375 ns</td><td>+500 ns (nodo)</td><td>+870 ns</td></tr>
+<tr><td>Diferencia</td><td>577 ns</td><td>751 ns</td><td></td></tr>
+</tbody></table></div>
+<p>A 1 Gbps: antes de la prueba / después de restaurar. La diferencia entre series cambia con la velocidad: no es un retardo fijo, ni que el 6X use la tabla de 100M. A 100 Mbps, br92 supera los 800 ns y el nodo no sincroniza.</p>
+</section>
+
 <section id="lat">
 <h2>Latencias Tx/Rx del switch</h2>
 <p class="when">En la web del switch: Synchronization → gPTP → Time-Aware Relay Latencies, por puerto. Valores de fábrica: 1G 323/1690, 100M 629/2560, 10M 0/0 (Tx/Rx, ns).</p>
 <h3>Barrido de Rx (ya hecho)</h3>
 <p>Baja la Rx 1G en pasos de 100 ns (1690 → 690) en el puerto del enlace entre switches y apunta el path delay que muestra el switch. Sirvió para ver que las latencias de fábrica compensan de más (≈104 ns) y que el switch recorta a 0 el delay negativo.</p>
-<h3>Prueba de los 6X (pendiente)</h3>
-<ol>
-<li>En br68, en el puerto que va al nodo, pon <b>solo los campos de 100M</b> a Tx 323 / Rx 1690.</li>
-<li>Relanza el ptp4l de br68 (ver <a href="#una">una interfaz</a>) y mira el path delay.</li>
-<li>Si pasa a ≈ +205 ns, el 6X está usando los campos de 100M a 1 Gbps. Si sigue en −370 ns, es una diferencia de hardware.</li>
-<li><b>Restaura 629/2560</b> al terminar.</li>
-</ol>
+<h3>Diferencia entre 6X y 9X</h3>
+<p>Las dos series tienen las mismas latencias de fábrica, pero miden delays distintos (−370 frente a +207 ns a 1 Gbps). La prueba a 100 Mbps descartó que el 6X use la tabla de 100M, así que ya no hace falta cambiar esos campos. Siguiente paso: consultar a SOC-E y medir con PPS si el efecto desplaza la hora.</p>
 <p class="note">No cambies las latencias de los campos de 1G hasta tener la medida con PPS.</p>
 </section>
 
