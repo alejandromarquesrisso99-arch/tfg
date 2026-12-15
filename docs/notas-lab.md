@@ -216,3 +216,7 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - **Resultado a 100 Mbps (2026-12-15):** br92 ≈ +207 ns, br68 ≈ −370 ns, **los mismos valores que a 1 Gbps** (pendiente confirmar con `ethtool` que el enlace iba realmente a 100 Mb/s).
   - Si se confirma: la diferencia (≈577 ns) **no depende de la velocidad** → se descarta la hipótesis de la tabla de 100M. Apunta a un retardo fijo propio del hardware o firmware del 6X.
   - Raro que el valor absoluto no cambie con la velocidad (el retardo de los PHY y de la NIC del nodo sí debería cambiar) → motivo extra para verificar la velocidad.
+- **Corrección (2026-12-15):** la prueba anterior se hizo con los enlaces todavía a 1000 Mb/s. Repetida a 100 Mb/s de verdad:
+  - br68 (6X): delay ≈ **+500 ns** (a 1G: −370 → cambio de ≈ +870 ns, igual que Rx100M − Rx1G = 2560 − 1690; puede ser coincidencia).
+  - br92 (9X): ptp4l del nodo **no sincroniza y pasa a GM él mismo**. Hipótesis: delay > `neighborPropDelayThresh` (800 ns en la cfg gPTP habitual) → puerto no asCapable → se ignoran Announce/Sync.
+  - Pendiente: medir el delay de br92 a 100M subiendo el umbral (`--neighborPropDelayThresh=100000`) o mirarlo en la web del switch.
