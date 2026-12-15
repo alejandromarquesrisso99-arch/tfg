@@ -1,0 +1,180 @@
+<title>Comandos del laboratorio gPTP</title>
+<meta name="claude:search" content="Chuleta de comandos del laboratorio de sincronización gPTP: captura de ptp4l en seis interfaces a la vez, ptp4l en una interfaz, conversión de logs a CSV, comprobaciones con ethtool y captura de tramas. Cada prueba tiene una explicación breve y bloques de comandos con botón de copiar. Es una hoja de referencia o cheat sheet de terminal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mut:light-dark(#555,#a8a8a4);--pl:light-dark(#d8d8d4,#2a2a28);--code:light-dark(#f3f3f1,#232321);--acc:#ffe600;--line:light-dark(#d8d8d4,#3a3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+header.band{background:var(--pl);padding-bottom:28px}
+h1{font-weight:500;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}
+header p{margin:0;max-width:65ch;color:var(--mut)}
+.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--ink);border-radius:999px;background:var(--bg)}
+.scroll a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{border-top:1px solid var(--line);padding-block:28px}
+section:first-child{border-top:0;padding-top:0}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:700}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:6px 0;max-width:70ch}
+.when{color:var(--mut);font-size:15px}
+.cb{position:relative;margin:8px 0}
+pre{overflow-x:auto;background:var(--code);border-radius:8px;padding:14px 92px 14px 14px;margin:0;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.cb button{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;font:500 13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.cb button.ok{background:var(--acc);color:#111;border-color:var(--acc)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.note{border-left:4px solid var(--acc);padding:6px 0 6px 12px;margin:10px 0;font-size:15px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+footer{color:var(--mut);font-size:14px}
+html{scroll-padding-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="wrap">
+<h1>Comandos del laboratorio gPTP</h1>
+<p>Cadena de 6 bridges TSN con el mini PC como GM y nodo16p con un ptp4l por interfaz. Cada prueba lleva para qué sirve y los comandos en orden. Sustituye <code>NOMBRE</code> por el identificador de la prueba (p. ej. <code>p4_cables</code>).</p>
+<nav class="scroll">
+<a href="#mapa">Mapa</a><a href="#seis">6 interfaces a la vez</a><a href="#una">Una interfaz</a><a href="#csv">Log → CSV</a><a href="#pc">Copiar y abrir</a><a href="#check">Comprobaciones</a><a href="#tramas">Captura de tramas</a><a href="#lat">Latencias del switch</a>
+</nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="mapa">
+<h2>Mapa bridge – interfaz – PHC</h2>
+<p class="when">Configuración base (sin el swap br90↔br62). Si cambias un cable de interfaz, actualiza también <code>IFACE</code> en <code>captura6.sh</code>.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Bridge</th><th>Saltos desde el GM</th><th>Interfaz del nodo</th><th>PHC</th><th>Path delay típico</th></tr></thead>
+<tbody>
+<tr><td>br90</td><td>1</td><td>enp3s0f3</td><td>/dev/ptp11</td><td>≈ +205 ns</td></tr>
+<tr><td>br62</td><td>2</td><td>enp4s0f3</td><td>/dev/ptp15</td><td>≈ −370 ns</td></tr>
+<tr><td>br91</td><td>3</td><td>enp5s0f3</td><td>/dev/ptp3</td><td>≈ +205 ns</td></tr>
+<tr><td>br67</td><td>4</td><td>enp6s0f3</td><td>/dev/ptp7</td><td>≈ −370 ns</td></tr>
+<tr><td>br92</td><td>5</td><td>enp3s0f2</td><td>/dev/ptp10</td><td>≈ +205 ns</td></tr>
+<tr><td>br68</td><td>6</td><td>enp4s0f2</td><td>/dev/ptp14</td><td>≈ −370 ns</td></tr>
+</tbody></table></div>
+<p class="note">El −370 ns de los 6X está en estudio: no depende del puerto, de la NIC del nodo ni de la velocidad del enlace.</p>
+</section>
+
+<section id="seis">
+<h2>ptp4l en las 6 interfaces a la vez</h2>
+<p class="when">La prueba principal: σ y rms del offset frente al número de saltos. El script arranca los 6 ptp4l, espera, los para y genera los CSV y un resumen.</p>
+<h3>1. Entrar en el nodo y abrir tmux</h3>
+<p>tmux hace que la captura siga aunque se corte el ssh.</p>
+<div class="cb"><pre>ssh nodo16p</pre></div>
+<div class="cb"><pre>tmux new -s captura</pre></div>
+<div class="cb"><pre>cd ~/tfg_alejandro</pre></div>
+<p>Si se corta la conexión, vuelve con <code>ssh nodo16p</code> y <code>tmux attach -t captura</code>.</p>
+<h3>2. Lanzar la captura</h3>
+<p>Formato: <code>./captura6.sh NOMBRE DURACION_S [DESCARTE_S]</code>. El descarte por defecto es de 30 s tras llegar a s2.</p>
+<div class="cb"><pre>./captura6.sh NOMBRE 900</pre></div>
+<p>Prueba corta para comprobar que todo funciona:</p>
+<div class="cb"><pre>./captura6.sh prueba 60 10</pre></div>
+<ul>
+<li>Pide la contraseña de sudo una vez.</li>
+<li>A los 20 s comprueba que los 6 ptp4l están en s2.</li>
+<li><code>Ctrl+C</code> para antes de tiempo y aun así genera los CSV.</li>
+<li>No sobrescribe: si ya existe la carpeta <code>NOMBRE</code>, se niega a arrancar.</li>
+</ul>
+<h3>3. Qué genera, en <code>./NOMBRE/</code></h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Fichero</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td><code>NOMBRE_brXX.log</code></td><td>Salida cruda de ptp4l</td></tr>
+<tr><td><code>NOMBRE_brXX.csv</code></td><td><code>tiempo;offset;freq;delay</code>, solo s2, coma decimal</td></tr>
+<tr><td><code>resumen.csv</code></td><td>Por bridge: n, media, σ, rms y máx. |offset|</td></tr>
+<tr><td><code>metadatos.txt</code></td><td>Fecha, versión de ptp4l, mapa interfaz–PHC y copia de los .cfg</td></tr>
+</tbody></table></div>
+<h3>4. Ver el resumen sin salir del nodo</h3>
+<div class="cb"><pre>column -t -s';' NOMBRE/resumen.csv</pre></div>
+<h3>Si se queda algún ptp4l colgado</h3>
+<div class="cb"><pre>pgrep -a -x ptp4l</pre></div>
+<div class="cb"><pre>sudo pkill -x ptp4l</pre></div>
+</section>
+
+<section id="una">
+<h2>ptp4l en una sola interfaz</h2>
+<p class="when">Para mirar en directo un bridge concreto: su path delay, si llega a s2, o qué cambia al tocar una latencia o un cable. Ejemplo con br62; cambia el .cfg y la interfaz según el mapa.</p>
+<div class="cb"><pre>sudo ptp4l -f gPTP_br62.cfg -i enp4s0f3 -m 2&gt;&amp;1 | tee NOMBRE_br62.log</pre></div>
+<p>Delay medio de lo capturado (solo líneas en s2):</p>
+<div class="cb"><pre>grep " s2 " NOMBRE_br62.log | awk '{s+=$NF; n++} END{print "delay medio:", s/n, "ns  (n="n")"}'</pre></div>
+<p>Parar solo ese ptp4l (o <code>Ctrl+C</code> si está en primer plano):</p>
+<div class="cb"><pre>sudo pkill -f "gPTP_br62.cfg"</pre></div>
+<p class="note">Comprueba antes qué interfaz va a qué bridge. Con el swap puesto, <code>enp4s0f3</code> iba a br90, no a br62.</p>
+</section>
+
+<section id="csv">
+<h2>Log → CSV a mano</h2>
+<p class="when">Solo si capturaste sin el script. Requiere <code>summary_interval -3</code> en <code>[global]</code> del .cfg (una línea por Sync). Usa <code>;</code> como separador y coma decimal en el tiempo, para LibreOffice en español.</p>
+<div class="cb"><pre>(echo "tiempo;offset;freq;delay"; awk '/master offset/ &amp;&amp; / s2 / {t=$1; gsub(/ptp4l\[|\]:/,"",t); sub(/\./,",",t); for(i=1;i&lt;=NF;i++){if($i=="offset")o=$(i+1); if($i=="freq")f=$(i+1); if($i=="delay")d=$(i+1)}; print t";"o";"f";"d}' NOMBRE.log) &gt; NOMBRE.csv</pre></div>
+<div class="cb"><pre>head -3 NOMBRE.csv; wc -l NOMBRE.csv</pre></div>
+<p>Esperado: unas 7 200 líneas en 15 min (8 por segundo).</p>
+<p>Media de una columna de un CSV (aquí, el delay, columna 4):</p>
+<div class="cb"><pre>awk -F';' 'NR&gt;1{gsub(",",".",$4); s+=$4; n++} END{print s/n}' NOMBRE.csv</pre></div>
+</section>
+
+<section id="pc">
+<h2>Copiar al PC y abrir</h2>
+<p class="when">Desde una terminal del PC de instrumentación, sin ssh.</p>
+<div class="cb"><pre>mkdir -p ~/datos_tfg</pre></div>
+<div class="cb"><pre>scp -r 'nodo16p:~/tfg_alejandro/NOMBRE' ~/datos_tfg/</pre></div>
+<div class="cb"><pre>libreoffice --calc ~/datos_tfg/NOMBRE/resumen.csv</pre></div>
+<p>Al importar, marca <b>solo</b> el separador <code>;</code> y el idioma Español. En LibreOffice en inglés las funciones son <code>AVERAGE</code>, <code>STDEV</code> y <code>FREQUENCY</code>.</p>
+</section>
+
+<section id="check">
+<h2>Comprobaciones rápidas</h2>
+<h3>PHC de cada interfaz</h3>
+<p class="when">Cada interfaz debe tener su propio PHC. Dos ptp4l sobre el mismo reloj se pelean.</p>
+<div class="cb"><pre>for i in enp3s0f3 enp4s0f3 enp5s0f3 enp6s0f3 enp3s0f2 enp4s0f2; do echo -n "$i: "; ethtool -T $i | grep -i "hardware clock"; done</pre></div>
+<h3>Velocidad del enlace</h3>
+<p class="when">Todos deben ir a 1000 Mb/s. A otra velocidad el switch aplica otras latencias.</p>
+<div class="cb"><pre>for i in enp3s0f3 enp4s0f3 enp5s0f3 enp6s0f3 enp3s0f2 enp4s0f2; do echo -n "$i: "; ethtool $i | grep -i speed; done</pre></div>
+<p>Si el <code>for</code> da error al pegarlo, lanza el comando interfaz por interfaz, por ejemplo <code>ethtool enp4s0f3 | grep -i speed</code>.</p>
+</section>
+
+<section id="tramas">
+<h2>Captura de tramas gPTP</h2>
+<p class="when">Para ver en Wireshark los Sync, Follow_Up y Pdelay de una interfaz del nodo. Se lanza desde el PC de instrumentación y Wireshark muestra las tramas en directo. 0x88f7 es el EtherType de PTP.</p>
+<div class="cb"><pre>ssh nodo16p "sudo tcpdump -i enp3s0f3 -s 0 -U -w - 'ether proto 0x88f7'" | wireshark -k -i -</pre></div>
+<p>Si sudo pide contraseña dentro del ssh, ejecuta antes <code>sudo -v</code> en el nodo o usa <code>ssh -t</code>.</p>
+</section>
+
+<section id="lat">
+<h2>Latencias Tx/Rx del switch</h2>
+<p class="when">En la web del switch: Synchronization → gPTP → Time-Aware Relay Latencies, por puerto. Valores de fábrica: 1G 323/1690, 100M 629/2560, 10M 0/0 (Tx/Rx, ns).</p>
+<h3>Barrido de Rx (ya hecho)</h3>
+<p>Baja la Rx 1G en pasos de 100 ns (1690 → 690) en el puerto del enlace entre switches y apunta el path delay que muestra el switch. Sirvió para ver que las latencias de fábrica compensan de más (≈104 ns) y que el switch recorta a 0 el delay negativo.</p>
+<h3>Prueba de los 6X (pendiente)</h3>
+<ol>
+<li>En br68, en el puerto que va al nodo, pon <b>solo los campos de 100M</b> a Tx 323 / Rx 1690.</li>
+<li>Relanza el ptp4l de br68 (ver <a href="#una">una interfaz</a>) y mira el path delay.</li>
+<li>Si pasa a ≈ +205 ns, el 6X está usando los campos de 100M a 1 Gbps. Si sigue en −370 ns, es una diferencia de hardware.</li>
+<li><b>Restaura 629/2560</b> al terminar.</li>
+</ol>
+<p class="note">No cambies las latencias de los campos de 1G hasta tener la medida con PPS.</p>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">Detalle completo en <code>docs/notas-lab.md</code> y <code>docs/procedimiento-logs.md</code> del repositorio. Script: <code>scripts/captura6.sh</code>.</div></footer>
+
+<script>{
+for(const pre of document.querySelectorAll('.cb pre')){
+  const b=document.createElement('button');b.type='button';b.textContent='Copiar';
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copiado';b.classList.add('ok')}
+    catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecciona y copia'}
+    setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600);
+  });
+  pre.parentNode.appendChild(b);
+}
+}</script>
