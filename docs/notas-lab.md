@@ -209,3 +209,7 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   - La prueba válida es la de br67 (PORT_0 → PORT_3: sigue en −370). → No es el puerto.
   - Conclusión: el −370 depende de la **serie del switch (6X)**, es reproducible tras reboot y no depende del puerto, de la NIC del nodo ni de la velocidad del enlace.
   - Prueba propuesta (reversible): en un 6X de final de cadena, poner temporalmente las latencias de **100M** = 323/1690 en el puerto del nodo. Si el delay pasa a ≈ +205 → gptp2d del 6X usa los campos de 100M a 1 Gbps (bug de firmware). Restaurar 629/2560 después.
+- **Prueba propuesta por Alejandro (2026-12-15):** forzar los enlaces nodo–bridge a 100 Mbps y comparar los delays de 6X y 9X.
+  - Si coinciden → apoya que el 6X aplica a 1 Gbps la tabla de 100M (a 100M ambas series usan la misma tabla).
+  - Si siguen distintos → apunta a una diferencia de hardware.
+  - Forzar desde el nodo sin desactivar la autonegociación (evita el desajuste de dúplex): `ethtool -s IFACE advertise 0x008`; para restaurar, `advertise 0x02f`.
