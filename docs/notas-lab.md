@@ -220,3 +220,14 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   - br68 (6X): delay ≈ **+500 ns** (a 1G: −370 → cambio de ≈ +870 ns, igual que Rx100M − Rx1G = 2560 − 1690; puede ser coincidencia).
   - br92 (9X): ptp4l del nodo **no sincroniza y pasa a GM él mismo**. Hipótesis: delay > `neighborPropDelayThresh` (800 ns en la cfg gPTP habitual) → puerto no asCapable → se ignoran Announce/Sync.
   - Pendiente: medir el delay de br92 a 100M subiendo el umbral (`--neighborPropDelayThresh=100000`) o mirarlo en la web del switch.
+- **br92 a 100 Mb/s (2026-12-15):** la web del switch marca un delay de **1251 ns** (> 800 ns → no asCapable; explica que el nodo no sincronice).
+  - Resumen de los delays:
+
+    | Serie | 1 Gb/s | 100 Mb/s | Cambio |
+    |---|---|---|---|
+    | 9X (br92) | +207 | +1251 (web) | +1044 |
+    | 6X (br68) | −370 | +500 (nodo) | +870 |
+    | Diferencia | 577 | 751 | |
+
+  - La diferencia entre series **cambia con la velocidad** → no es un retardo fijo ni la tabla de 100M. Apunta a un hardware distinto (¿PHY?) cuyas latencias reales no encajan igual con los valores de fábrica. Pregunta para SOC-E.
+  - Ojo: br92 se midió en la web del switch y br68 en ptp4l del nodo. En teoría ambos lados miden el mismo delay medio (los dos suman las cuatro latencias), pero conviene confirmar br68 a 100M en la web.
