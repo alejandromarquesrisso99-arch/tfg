@@ -213,3 +213,6 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   - Si coinciden → apoya que el 6X aplica a 1 Gbps la tabla de 100M (a 100M ambas series usan la misma tabla).
   - Si siguen distintos → apunta a una diferencia de hardware.
   - Forzar desde el nodo sin desactivar la autonegociación (evita el desajuste de dúplex): `ethtool -s IFACE advertise 0x008`; para restaurar, `advertise 0x02f`.
+- **Resultado a 100 Mbps (2026-12-15):** br92 ≈ +207 ns, br68 ≈ −370 ns, **los mismos valores que a 1 Gbps** (pendiente confirmar con `ethtool` que el enlace iba realmente a 100 Mb/s).
+  - Si se confirma: la diferencia (≈577 ns) **no depende de la velocidad** → se descarta la hipótesis de la tabla de 100M. Apunta a un retardo fijo propio del hardware o firmware del 6X.
+  - Raro que el valor absoluto no cambie con la velocidad (el retardo de los PHY y de la NIC del nodo sí debería cambiar) → motivo extra para verificar la velocidad.
