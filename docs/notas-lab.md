@@ -237,3 +237,8 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Cable br90→nodo cambiado por uno igual al resto: **sin diferencia medible** en la σ de br90.
 - Ya descartados: NIC/interfaz del nodo (swap p3) y cable. El exceso es propio de br90 o de lo que tiene delante.
 - Hipótesis siguiente (sin verificar): br90 es el único conectado directamente al GM (mini PC). El ruido podría venir de los Sync del mini PC (¿timestamping por hardware?, ¿phc2sys/chrony tocando su PHC?).
+
+## Para el análisis de datos: Time Series Analysis (18/12/26)
+- Apuntado por Alejandro para cuando toque analizar las series (offset, freq y delay de ptp4l; más adelante, PPS).
+- Usos posibles en estas capturas: tendencia y deriva (separar el error lento del ruido), autocorrelación (si las muestras son independientes, lo que afecta al ajuste lineal frente a √n), espectro del offset y métricas de estabilidad típicas de sincronización (desviación de Allan / TDEV, MTIE).
+- Pendiente: concretar herramienta o referencia cuando empecemos el análisis.
