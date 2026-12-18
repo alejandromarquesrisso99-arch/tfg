@@ -232,3 +232,8 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
   - La diferencia entre series **cambia con la velocidad** → no es un retardo fijo ni la tabla de 100M. Apunta a un hardware distinto (¿PHY?) cuyas latencias reales no encajan igual con los valores de fábrica. Pregunta para SOC-E.
   - Ojo: br92 se midió en la web del switch y br68 en ptp4l del nodo. En teoría ambos lados miden el mismo delay medio (los dos suman las cuatro latencias), pero conviene confirmar br68 a 100M en la web.
 - Restaurado a 1 Gb/s: br92 ≈ +210 ns, br68 ≈ −375 ns (vuelven a los valores de antes; la prueba es reversible).
+
+## Ruido de más en br90: cable descartado (18/12/26)
+- Cable br90→nodo cambiado por uno igual al resto: **sin diferencia medible** en la σ de br90.
+- Ya descartados: NIC/interfaz del nodo (swap p3) y cable. El exceso es propio de br90 o de lo que tiene delante.
+- Hipótesis siguiente (sin verificar): br90 es el único conectado directamente al GM (mini PC). El ruido podría venir de los Sync del mini PC (¿timestamping por hardware?, ¿phc2sys/chrony tocando su PHC?).
