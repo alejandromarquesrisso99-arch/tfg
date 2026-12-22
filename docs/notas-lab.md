@@ -242,3 +242,39 @@ Figura: `figuras/montaje-lab-6br.{svg,pdf,png}`.
 - Apuntado por Alejandro para cuando toque analizar las series (offset, freq y delay de ptp4l; más adelante, PPS).
 - Usos posibles en estas capturas: tendencia y deriva (separar el error lento del ruido), autocorrelación (si las muestras son independientes, lo que afecta al ajuste lineal frente a √n), espectro del offset y métricas de estabilidad típicas de sincronización (desviación de Allan / TDEV, MTIE).
 - Pendiente: concretar herramienta o referencia cuando empecemos el análisis.
+
+## Medidas PPS del experimento 0 (21/12/26)
+Osciloscopio Siglent SDS1104X HD. PPS de cada bridge respecto al de br90; negativo = el esclavo va **adelantado**.
+Falta la calibración por cruce de cables: las cifras de decenas de ns son provisionales. gPTP en two-step.
+
+| Montaje | PPS |
+|---|---|
+| br90 → br62 → br91 (2 enlaces 9X–6X) | ≈ −1,35 µs |
+| br90 → br62 → br91 → br67 → br92 (4 enlaces 9X–6X) | ≈ −2,70 µs |
+| br90 → br91 directo | ≈ −100 ns de media |
+| br90 → br91, RJ45–RJ45 | −30 … −145 ns |
+| br90 → br91, SFP–RJ45 (sin confirmar qué extremo era el SFP) | −548 … −600 ns |
+| br90 → br91, SFP–SFP | −548 … −600 ns |
+
+## Hipótesis: el error del PPS lo causa el recorte a 0 del path delay (22/12/26) — SIN VERIFICAR
+- El esclavo calcula su hora como hora del Sync + path delay. Si el delay medido es negativo y el switch usa 0,
+  suma de más |delay| y queda **adelantado** esa cantidad. Cada enlace añade la suya y el error se acumula.
+- Predicción con datos anteriores al PPS (suponiendo Tx y Rx igual de descompensadas en cada puerto):
+  - 9X–9X con 30 cm: delay extrapolado −102 ns → −102 ns en el PPS (medido ≈ −100).
+  - 9X–6X: −102 + (−370 − 207) = −679 ns por enlace → 2 enlaces −1,36 µs (medido −1,35); 4 enlaces −2,72 µs (medido −2,70).
+- **No explica todo:** con SFP–SFP a −575, el caso mixto debería dar ≈ −340 ns, no −575. Faltaría una asimetría Tx/Rx
+  de ≈ 235 ns en el puerto SFP; en ese caso, invertir los extremos (br90 RJ45, br91 SFP) daría ≈ −105 ns.
+- Corrige el modelo del chat del 21/12: sin recorte, lo que desplaza la hora es la diferencia Rx − Tx de cada puerto, no la suma.
+
+### Banco solo con 9X: predicciones para br90 → br91, RJ45, 30 cm
+Rx 1G de fábrica = 1690. Se cambia solo en los dos puertos del enlace.
+
+| Prueba | Rx br90 | Rx br91 | Path delay | PPS si hay recorte | PPS si no lo hay |
+|---|---|---|---|---|---|
+| A. Base | 1690 | 1690 | 0 | −102 | 0 |
+| B. Cable de 10 m | 1690 | 1690 | 0 | −54 | 0 |
+| C. Rx bajada en los dos | 1580 | 1580 | ≈ 8 | 0 | 0 |
+| D. Rx bajada solo en br90 | 1470 | 1690 | ≈ 8 | −110 | −110 |
+| E. Rx bajada solo en br91 | 1690 | 1470 | ≈ 8 | +110 | +110 |
+
+(ns). Una asimetría fija o un desfase entre salidas PPS sumaría lo mismo a todas las filas: cuentan las **diferencias** respecto a A.
