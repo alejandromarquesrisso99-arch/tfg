@@ -266,15 +266,15 @@ Falta la calibración por cruce de cables: las cifras de decenas de ns son provi
   de ≈ 235 ns en el puerto SFP; en ese caso, invertir los extremos (br90 RJ45, br91 SFP) daría ≈ −105 ns.
 - Corrige el modelo del chat del 21/12: sin recorte, lo que desplaza la hora es la diferencia Rx − Tx de cada puerto, no la suma.
 
-### Banco solo con 9X: predicciones para br90 → br91, RJ45, 30 cm
+### Banco solo con 9X: predicciones para br90 → br91, RJ45
+Mismo cable en todas las pruebas; la longitud no se estudia (decisión de Alejandro, 22/12/26).
 Rx 1G de fábrica = 1690. Se cambia solo en los dos puertos del enlace.
 
 | Prueba | Rx br90 | Rx br91 | Path delay | PPS si hay recorte | PPS si no lo hay |
 |---|---|---|---|---|---|
 | A. Base | 1690 | 1690 | 0 | −102 | 0 |
-| B. Cable de 10 m | 1690 | 1690 | 0 | −54 | 0 |
-| C. Rx bajada en los dos | 1580 | 1580 | ≈ 8 | 0 | 0 |
-| D. Rx bajada solo en br90 | 1470 | 1690 | ≈ 8 | −110 | −110 |
-| E. Rx bajada solo en br91 | 1690 | 1470 | ≈ 8 | +110 | +110 |
+| B. Rx bajada en los dos | 1580 | 1580 | ≈ 8 | 0 | 0 |
+| C. Rx bajada solo en br90 | 1470 | 1690 | ≈ 8 | −110 | −110 |
+| D. Rx bajada solo en br91 | 1690 | 1470 | ≈ 8 | +110 | +110 |
 
 (ns). Una asimetría fija o un desfase entre salidas PPS sumaría lo mismo a todas las filas: cuentan las **diferencias** respecto a A.
